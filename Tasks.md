@@ -1,5 +1,3 @@
-### Tasks
-
 Tasks are the most important component of a WoLo Workflow. Each Task describes one Step of your Data pipeline.
 
 A task has 4 mandatory components:
