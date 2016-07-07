@@ -16,7 +16,10 @@ It also has 2 optional components:
 Each Task is represented by a Class and each component is represented by a
 method of the respective Class. To create a new Task you have to create a new
 subclass of the wolo.Task class provided by the module. The name of the subclass
-will be the reference name for your Task. After that you have to add the
+will be the reference name for your Task. However, as a Task can take arguments,
+it is possible to create multiple Tasks from one Task class. Each actual Task
+(so each instance of a TaskClass will be identified by the combination of passed
+arguments and Class name. To make your Task class functional you have to add the
 following methods to your new subclass:
 
 - def input(self) : method must return a list of wolo-parameters. Reformatted
@@ -157,3 +160,17 @@ you could use the WoLo log of you whole workflow to get a quick and structured
 overview of all of your fits without even reviewing all the output data
 individually. (A similar example with code can be found in the example-folder of
 the project)
+
+# In-Built Variables
+
+All class objects inherent from the wolo.task class have some inbuild variables,
+a s already mentiened before. Here is just a brief listing of all of them:
+
+- self.args : All arguments passed to the Task class on creation of an instance.
+- self.kwargs : All key-value arguments passed to the Task class on creation of an instance.
+- self.inputs : A dictionary holding all the input parameter (return values of the input-method) objects as values with the parameter names as keys
+- self.i : Just a short version of self.inputs
+- self.outputs : A dictionary holding all the output parameter (return values of the output-method) objects as values with the parameter names as keys
+- self.o : Just a short version of. self.outputs
+- self.report : A variable holding whatever the action method returns
+- self.r : Just a short version of self.report
