@@ -17,10 +17,8 @@ Each Task is represented by a Class and each component is represented by a
 method of the respective Class. To create a new Task you have to create a new
 subclass of the wolo.Task class provided by the module. The name of the subclass
 will be the reference name for your Task. However, as a Task can take arguments,
-it is possible to create multiple Tasks from one Task class. Each actual Task
-(so each instance of a TaskClass will be identified by the combination of passed
-arguments and Class name. To make your Task class functional you have to add the
-following methods to your new subclass:
+it is possible to create multiple Tasks from one Task class. To make your Task
+class functional you have to add the following methods to your new subclass:
 
 - def input(self) : method must return a list of wolo-parameters. Reformatted
   inputs are stored in self.inputs and self.i
