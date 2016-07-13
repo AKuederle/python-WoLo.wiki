@@ -96,8 +96,10 @@ a arbatory Python variable (represented by the wolo.Parameter object). Using the
 last the option, you can pass basically every kind of dependency to a WoLo Task.
 How a Parameter is created and how to create custom Parameter Classes will be
 further explained in the Parameter article.
+**Note**: The return value on the input method can be ```None```. In this case,
+the tasked will always run.
 
-## Action
+### Action
 
 The action method is basically the heart of the task. Every code in this method
 will be executed if the Task actually runs. To make the best use of WoLo you
@@ -109,7 +111,7 @@ However, it could be practical to return performance information of your code.
 This kind of information can be used in the success or after method. The return
 value of the action method is stored in the self.report (or self.r) parameter.
 
-## Output
+### Output
 
 The output method is very similar to the input method as it defines dependencies
 for the Task. It has to return a list of Wolo Parameters, too. When thinking
@@ -122,8 +124,10 @@ method. Even though, they are generated or modified by the action method, it is
 possible to check if they have changed between to runs without executing the
 action method. Other possible parameters would database entries or pickeled
 python objects.
+**Note**: The return value on the output method can be ```None```. In this case,
+the tasked will always run.
 
-## Success
+### Success
 
 The success method is from fundamental importance for your task. Depended on its
 output WoLo will decide if the Task failed or not. If a tasks fails all other
@@ -139,7 +143,7 @@ compare the timestamps of the file from before the execution of the action
 method with afterwards. So, you could check if the action method actual modified
 your output file as planned.
 
-## After
+### After
 
 The after method is an optional method, which is called after the success
 method. Its purpose is to provide performance information to the user, after a
@@ -172,3 +176,11 @@ a s already mentiened before. Here is just a brief listing of all of them:
 - self.o : Just a short version of. self.outputs
 - self.report : A variable holding whatever the action method returns
 - self.r : Just a short version of self.report
+
+# Exception Handling
+
+All user defined functions (before, after, input, output, action) are executed
+inside try-except statements to avoid failure of an entire workflow because of a
+coding error. However, a Task will only be marked as failed, if an exception
+occurs in the action method. All other exceptions will just be printed out to
+the console.
