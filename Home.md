@@ -6,7 +6,7 @@ This Wiki will provide the full documentation for the python-wolo package. If, s
 
 To understand Wolo, you have to understand its major components:
 
-- Tasks
-- Parameters
-- Workflows
+- [[Tasks|Tasks]]
+- [[Parameters|Parameters]]
+- [[Workflows|Workflows]]
 - Logs
