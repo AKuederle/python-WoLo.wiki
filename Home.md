@@ -9,4 +9,4 @@ To understand Wolo, you have to understand its major components:
 - [[Tasks|Tasks]]
 - [[Parameters|Parameters]]
 - [[Workflows|Workflows]]
-- Logs
+- [[Logs|Logs]]
